@@ -1,0 +1,52 @@
+{
+  "users": [
+    {
+      "id": "1779712109655",
+      "username": "kulkarnipradnya066@ggmail.com",
+      "password": "$2b$08$z/ZJFP1nbOqWBQNRvhR1rekV1x6IDqjjWbL1vlAFnhVjgugAd70C2"
+    },
+    {
+      "id": "1779716151147",
+      "username": "shrirupinamdar88@gmail.com",
+      "password": "$2b$08$5OZcX5WfQ4Yrwzyu41u6yu/LW/CnWOYtsOQYlJtKQg4Rq5Anm4f7i"
+    }
+  ],
+  "expenses": [
+    {
+      "id": "1779712247510",
+      "userId": "1779712109655",
+      "category": "Utilities",
+      "amount": 80000,
+      "comments": "dfghjkl;'",
+      "createdAt": "2026-05-25T12:30:47.510Z",
+      "updatedAt": "2026-05-25T12:30:47.510Z"
+    },
+    {
+      "id": "1779712258642",
+      "userId": "1779712109655",
+      "category": "Food",
+      "amount": 85,
+      "comments": "jjhgiio",
+      "createdAt": "2026-05-25T12:30:58.642Z",
+      "updatedAt": "2026-05-25T12:30:58.642Z"
+    },
+    {
+      "id": "1779716199677",
+      "userId": "1779716151147",
+      "category": "Entertainment",
+      "amount": 4000,
+      "comments": "zxcvb",
+      "createdAt": "2026-05-25T13:36:39.678Z",
+      "updatedAt": "2026-05-25T13:36:52.047Z"
+    },
+    {
+      "id": "1779716221929",
+      "userId": "1779716151147",
+      "category": "Utilities",
+      "amount": 10000,
+      "comments": "xcv",
+      "createdAt": "2026-05-25T13:37:01.929Z",
+      "updatedAt": "2026-05-25T13:37:01.929Z"
+    }
+  ]
+}

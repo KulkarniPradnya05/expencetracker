@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trackify | Modern Expense Tracker</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background Elements -->
+    <div class="bg-shape shape-1"></div>
+    <div class="bg-shape shape-2"></div>
+
+    <div class="app-container">
+        <!-- Auth Section -->
+        <section id="auth-section" class="active">
+            <div class="auth-box fade-in">
+                <div class="auth-header">
+                    <h2>Trackify</h2>
+                    <p>Manage your expenses beautifully.</p>
+                </div>
+
+                <div class="auth-toggle">
+                    <button id="btn-show-login" class="active">Login</button>
+                    <button id="btn-show-signup">Sign Up</button>
+                </div>
+
+                <!-- Login Form -->
+                <form id="login-form">
+                    <div class="input-group">
+                        <i class="ri-user-line"></i>
+                        <input type="text" id="login-username" placeholder="Username" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="ri-lock-line"></i>
+                        <input type="password" id="login-password" placeholder="Password" required>
+                        <i class="ri-eye-off-line toggle-password" style="left: auto; right: 1rem; cursor: pointer; pointer-events: auto;"></i>
+                    </div>
+                    <button type="submit" class="btn-primary">Login</button>
+                    <p class="error-msg" id="login-error"></p>
+                </form>
+
+                <!-- Sign Up Form -->
+                <form id="signup-form" class="hidden">
+                    <div class="input-group">
+                        <i class="ri-user-add-line"></i>
+                        <input type="text" id="signup-username" placeholder="Username" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="ri-lock-line"></i>
+                        <input type="password" id="signup-password" placeholder="Password" required>
+                        <i class="ri-eye-off-line toggle-password" style="left: auto; right: 1rem; cursor: pointer; pointer-events: auto;"></i>
+                    </div>
+                    <div class="input-group">
+                        <i class="ri-lock-password-line"></i>
+                        <input type="password" id="signup-confirm-password" placeholder="Re-enter Password" required>
+                        <i class="ri-eye-off-line toggle-password" style="left: auto; right: 1rem; cursor: pointer; pointer-events: auto;"></i>
+                    </div>
+                    <button type="submit" class="btn-primary">Sign Up</button>
+                    <p class="error-msg" id="signup-error"></p>
+                </form>
+            </div>
+        </section>
+
+        <!-- Dashboard Section -->
+        <section id="dashboard-section">
+            <nav class="navbar slide-down">
+                <div class="nav-brand">
+                    <i class="ri-wallet-3-line"></i>
+                    <h2>Trackify</h2>
+                </div>
+                <div class="nav-user">
+                    <span id="display-username">User</span>
+                    <button id="btn-logout" class="btn-icon" title="Logout" style="width: auto; padding: 0 1rem; border-radius: 12px; gap: 0.5rem;">
+                        <i class="ri-logout-box-r-line"></i> Logout
+                    </button>
+                </div>
+            </nav>
+
+            <div class="dashboard-grid">
+                <!-- Add Expense Panel -->
+                <div class="panel add-expense-panel slide-right">
+                    <h3><i class="ri-add-circle-line"></i> Add Expense</h3>
+                    <form id="add-expense-form">
+                        <input type="hidden" id="edit-expense-id">
+                        <div class="input-group">
+                            <i class="ri-price-tag-3-line"></i>
+                            <select id="expense-category" required>
+                                <option value="" disabled selected>Select Category</option>
+                                <option value="Food">Food & Dining</option>
+                                <option value="Transport">Transportation</option>
+                                <option value="Utilities">Utilities</option>
+                                <option value="Shopping">Shopping</option>
+                                <option value="Entertainment">Entertainment</option>
+                                <option value="Health">Healthcare</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <i class="ri-money-dollar-circle-line"></i>
+                            <input type="number" id="expense-amount" placeholder="Amount" step="0.01" min="0.01" required>
+                        </div>
+                        <div class="input-group">
+                            <i class="ri-file-text-line"></i>
+                            <input type="text" id="expense-comments" placeholder="Comments (Optional)">
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn-primary" id="btn-save-expense">Save Expense</button>
+                            <button type="button" class="btn-secondary hidden" id="btn-cancel-edit">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Chart Panel -->
+                <div class="panel chart-panel slide-left">
+                    <h3><i class="ri-pie-chart-line"></i> Distribution</h3>
+                    <div class="chart-container">
+                        <canvas id="expenseChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Expenses Table Panel -->
+                <div class="panel table-panel slide-up">
+                    <h3><i class="ri-list-check"></i> Recent Expenses</h3>
+                    <div class="table-responsive">
+                        <table id="expenses-table">
+                            <thead>
+                                <tr>
+                                    <th>Category</th>
+                                    <th>Amount</th>
+                                    <th>Date</th>
+                                    <th>Updated At</th>
+                                    <th>Comments</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="expenses-body">
+                                <!-- Expenses will be rendered here -->
+                            </tbody>
+                        </table>
+                        <div id="no-data" class="no-data hidden">
+                            <i class="ri-inbox-line"></i>
+                            <p>No expenses found. Add one above!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- App Logic -->
+    <script src="app.js"></script>
+</body>
+</html>
